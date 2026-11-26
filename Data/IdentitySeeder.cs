@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿
+using Microsoft.AspNetCore.Identity;
 using StudentManagementSystem.Models;
 
 namespace StudentManagementSystem.Data
@@ -38,21 +39,25 @@ namespace StudentManagementSystem.Data
                 }
             }
 
-            // 2. Получаем данные администратора из конфигурации.
+            // 2. Получаем настройки администратора.
             string? email = configuration["AdminAccount:Email"];
             string? password = configuration["AdminAccount:Password"];
 
-            // Если секреты не настроены, роли всё равно будут созданы.
+            bool resetPassword = bool.TryParse(
+                configuration["AdminAccount:ResetPassword"],
+                out var reset
+            ) && reset;
+
             if (string.IsNullOrWhiteSpace(email) ||
                 string.IsNullOrWhiteSpace(password))
             {
                 return;
             }
 
-            // 3. Проверяем, существует ли администратор.
+            // 3. Ищем администратора.
             var admin = await userManager.FindByEmailAsync(email);
 
-            // 4. Если пользователя нет — создаём его.
+            // 4. Если администратора нет — создаём.
             if (admin == null)
             {
                 admin = new ApplicationUser
@@ -66,7 +71,8 @@ namespace StudentManagementSystem.Data
 
                 var createResult = await userManager.CreateAsync(
                     admin,
-                    password);
+                    password
+                );
 
                 if (!createResult.Succeeded)
                 {
@@ -77,13 +83,37 @@ namespace StudentManagementSystem.Data
                     );
                 }
             }
+            // 5. Если администратор существует и включён сброс —
+            // обновляем пароль через ASP.NET Identity.
+            else if (resetPassword)
+            {
+                var token = await userManager.GeneratePasswordResetTokenAsync(
+                    admin
+                );
 
-            // 5. Проверяем наличие роли Admin.
+                var resetResult = await userManager.ResetPasswordAsync(
+                    admin,
+                    token,
+                    password
+                );
+
+                if (!resetResult.Succeeded)
+                {
+                    throw new Exception(
+                        "Не удалось обновить пароль администратора: " +
+                        string.Join(", ",
+                            resetResult.Errors.Select(x => x.Description))
+                    );
+                }
+            }
+
+            // 6. Проверяем наличие роли Admin.
             if (!await userManager.IsInRoleAsync(admin, "Admin"))
             {
                 var roleResult = await userManager.AddToRoleAsync(
                     admin,
-                    "Admin");
+                    "Admin"
+                );
 
                 if (!roleResult.Succeeded)
                 {
