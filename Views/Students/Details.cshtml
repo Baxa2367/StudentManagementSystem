@@ -1,0 +1,115 @@
+﻿@model StudentManagementSystem.ViewModels.StudentDetailsViewModel
+
+@{
+    ViewData["Title"] = "Информация о студенте";
+}
+
+<div class="container py-5">
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Информация о студенте
+        </h1>
+
+        <p class="text-muted">
+            Подробные сведения о зарегистрированном пользователе
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+
+                <div class="rounded-circle bg-primary text-white d-flex
+                    align-items-center justify-content-center
+                    fw-bold mb-3"
+                     style="width: 70px; height: 70px; font-size: 24px;">
+
+                    @Model.FirstName.Substring(0, 1).ToUpper()
+
+                </div>
+
+                <h3 class="fw-bold">
+                    @Model.FullName
+                </h3>
+
+                <span class="badge bg-primary">
+                    Student
+                </span>
+
+            </div>
+
+            <hr />
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Имя
+                    </p>
+
+                    <h6>@Model.FirstName</h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Фамилия
+                    </p>
+
+                    <h6>@Model.LastName</h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Электронная почта
+                    </p>
+
+                    <h6>@Model.Email</h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Телефон
+                    </p>
+
+                    <h6>@(Model.PhoneNumber ?? "Не указан")</h6>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p class="text-muted mb-1">
+                        Дата регистрации
+                    </p>
+
+                    <h6>
+                        @(Model.CreatedAt?.ToLocalTime().ToString("dd.MM.yyyy HH:mm") ?? "Не указана")
+                    </h6>
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <a asp-action="Index"
+               class="btn btn-outline-secondary">
+                Назад к списку
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

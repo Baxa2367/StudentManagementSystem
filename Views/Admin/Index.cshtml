@@ -1,0 +1,208 @@
+﻿@model StudentManagementSystem.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="container py-5">
+
+    <div class="mb-5">
+        <h1 class="fw-bold">Панель администратора</h1>
+
+        <p class="text-muted">
+            Управление пользователями и контроль состояния системы.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        <a asp-controller="Admin"
+           asp-action="Activity"
+           class="btn btn-outline-secondary">
+            Журнал действий
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="ExportStudentsCsv"
+           class="btn btn-success">
+            <i class="bi bi-file-earmark-spreadsheet"></i>
+            Экспорт студентов
+        </a>
+    </div>
+
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <p class="text-muted mb-2">
+                        Всего аккаунтов
+                    </p>
+
+                    <h2 class="fw-bold">
+                        @Model.TotalUsers
+                    </h2>
+
+                    <span class="text-secondary">
+                        Зарегистрированные пользователи
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <p class="text-muted mb-2">
+                        Студенты
+                    </p>
+
+                    <h2 class="fw-bold text-primary">
+                        @Model.TotalStudents
+                    </h2>
+
+                    <span class="text-secondary">
+                        Пользователи с ролью Student
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        Активные аккаунты
+                    </div>
+
+                    <h2 class="fw-bold text-success mt-2">
+                        @Model.ActiveStudents
+                    </h2>
+
+                    <div class="text-muted small">
+                        Пользователи без активной блокировки
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <div class="text-muted small">
+                        Заблокированные аккаунты
+                    </div>
+
+                    <h2 class="fw-bold text-danger mt-2">
+                        @Model.LockedStudents
+                    </h2>
+
+                    <div class="text-muted small">
+                        Пользователи с активной блокировкой
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body p-4">
+                    <p class="text-muted mb-2">
+                        Администраторы
+                    </p>
+
+                    <h2 class="fw-bold text-success">
+                        @Model.TotalAdmins
+                    </h2>
+
+                    <span class="text-secondary">
+                        Пользователи с ролью Admin
+                    </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                Последние добавленные студенты
+            </h5>
+        </div>
+
+        <div class="card-body p-0">
+
+            @if (Model.RecentStudents.Count == 0)
+            {
+                <div class="text-center py-5">
+                    <h5>Пока нет студентов</h5>
+
+                    <p class="text-muted mb-0">
+                        Зарегистрированные студенты появятся здесь.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Имя</th>
+                                <th>Email</th>
+                                <th>Дата регистрации</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var student in Model.RecentStudents)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-semibold">
+                                        @student.FullName
+                                    </td>
+
+                                    <td>
+                                        @student.Email
+                                    </td>
+                                    <td>
+                                        @(student.CreatedAt?.ToLocalTime().ToString("dd.MM.yyyy") ?? "Не указана")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex gap-2 flex-wrap">
+
+        <a asp-controller="Students"
+           asp-action="Index"
+           class="btn btn-primary">
+            Управление студентами
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Activity"
+           class="btn btn-outline-primary">
+            Журнал действий
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-outline-secondary">
+            На главную
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build
+bin/
+obj/
+
+# Databases
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets
+secrets.json
+.env
+.env.*
+
+# Operating system
+.DS_Store
+Thumbs.db
