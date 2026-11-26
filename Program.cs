@@ -1,11 +1,11 @@
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using StudentManagementSystem.Data;
 using StudentManagementSystem.Models;
 using StudentManagementSystem.Services;
 using StudentManagementSystem.Services.Interfaces;
-using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,37 +13,16 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // Database
-var databaseUrl = builder.Configuration["DATABASE_URL"];
+// Database
+var connectionString =
+    builder.Configuration.GetConnectionString("DefaultConnection");
 
-if (string.IsNullOrWhiteSpace(databaseUrl))
+if (string.IsNullOrWhiteSpace(connectionString))
 {
     throw new InvalidOperationException(
-        "DATABASE_URL is not configured."
+        "DefaultConnection is not configured."
     );
 }
-
-var databaseUri = new Uri(databaseUrl);
-
-var userInfo = databaseUri.UserInfo.Split(':', 2);
-
-if (userInfo.Length != 2)
-{
-    throw new InvalidOperationException(
-        "Invalid PostgreSQL DATABASE_URL."
-    );
-}
-
-var npgsqlBuilder = new NpgsqlConnectionStringBuilder
-{
-    Host = databaseUri.Host,
-    Port = databaseUri.Port > 0 ? databaseUri.Port : 5432,
-    Database = databaseUri.AbsolutePath.TrimStart('/'),
-    Username = Uri.UnescapeDataString(userInfo[0]),
-    Password = Uri.UnescapeDataString(userInfo[1]),
-    SslMode = SslMode.Require
-};
-
-var connectionString = npgsqlBuilder.ConnectionString;
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(
