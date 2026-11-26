@@ -1,208 +1,404 @@
 ﻿@model StudentManagementSystem.ViewModels.AdminDashboardViewModel
 
+@using System.Text.Json
+
 @{
     ViewData["Title"] = "Панель администратора";
+
+    var registrationLabels = JsonSerializer.Serialize(Model.RegistrationMonths);
+    var registrationData = JsonSerializer.Serialize(Model.RegistrationCounts);
+
+    var roleLabels = JsonSerializer.Serialize(Model.RoleLabels);
+    var roleData = JsonSerializer.Serialize(Model.RoleCounts);
 }
 
-<div class="container py-5">
+<div class="admin-dashboard">
 
-    <div class="mb-5">
-        <h1 class="fw-bold">Панель администратора</h1>
+    <div class="admin-heading">
+        <div>
+            <span class="admin-eyebrow">SYSTEM MANAGEMENT</span>
+            <h1>Панель администратора</h1>
+            <p>Обзор пользователей, аналитика и управление системой.</p>
+        </div>
 
-        <p class="text-muted">
-            Управление пользователями и контроль состояния системы.
-        </p>
+        <div class="admin-heading-actions">
+            <a asp-controller="Admin"
+               asp-action="Activity"
+               class="admin-button admin-button-light">
+                <i class="bi bi-clock-history"></i>
+                Журнал действий
+            </a>
+
+            <a asp-controller="Admin"
+               asp-action="ExportStudentsCsv"
+               class="admin-button admin-button-primary">
+                <i class="bi bi-download"></i>
+                Экспорт CSV
+            </a>
+        </div>
     </div>
 
-    <div class="d-flex flex-wrap gap-2 mb-4">
-        <a asp-controller="Admin"
-           asp-action="Activity"
-           class="btn btn-outline-secondary">
-            Журнал действий
-        </a>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
 
-        <a asp-controller="Admin"
-           asp-action="ExportStudentsCsv"
-           class="btn btn-success">
-            <i class="bi bi-file-earmark-spreadsheet"></i>
-            Экспорт студентов
-        </a>
-    </div>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
 
-    <div class="row g-4 mb-5">
+    <div class="admin-stats-grid">
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <p class="text-muted mb-2">
-                        Всего аккаунтов
-                    </p>
-
-                    <h2 class="fw-bold">
-                        @Model.TotalUsers
-                    </h2>
-
-                    <span class="text-secondary">
-                        Зарегистрированные пользователи
-                    </span>
+        <div class="admin-stat-card">
+            <div class="admin-stat-top">
+                <span>Всего пользователей</span>
+                <div class="admin-stat-icon blue">
+                    <i class="bi bi-people"></i>
                 </div>
             </div>
+            <div class="admin-stat-value">@Model.TotalUsers</div>
+            <div class="admin-stat-description">Все зарегистрированные аккаунты</div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <p class="text-muted mb-2">
-                        Студенты
-                    </p>
-
-                    <h2 class="fw-bold text-primary">
-                        @Model.TotalStudents
-                    </h2>
-
-                    <span class="text-secondary">
-                        Пользователи с ролью Student
-                    </span>
+        <div class="admin-stat-card">
+            <div class="admin-stat-top">
+                <span>Студенты</span>
+                <div class="admin-stat-icon purple">
+                    <i class="bi bi-mortarboard"></i>
                 </div>
             </div>
+            <div class="admin-stat-value">@Model.TotalStudents</div>
+            <div class="admin-stat-description">Пользователи с ролью Student</div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <div class="text-muted small">
-                        Активные аккаунты
-                    </div>
-
-                    <h2 class="fw-bold text-success mt-2">
-                        @Model.ActiveStudents
-                    </h2>
-
-                    <div class="text-muted small">
-                        Пользователи без активной блокировки
-                    </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-top">
+                <span>Активные аккаунты</span>
+                <div class="admin-stat-icon green">
+                    <i class="bi bi-person-check"></i>
                 </div>
             </div>
+            <div class="admin-stat-value">@Model.ActiveStudents</div>
+            <div class="admin-stat-description">Студенты без блокировки</div>
         </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <div class="text-muted small">
-                        Заблокированные аккаунты
-                    </div>
-
-                    <h2 class="fw-bold text-danger mt-2">
-                        @Model.LockedStudents
-                    </h2>
-
-                    <div class="text-muted small">
-                        Пользователи с активной блокировкой
-                    </div>
+        <div class="admin-stat-card">
+            <div class="admin-stat-top">
+                <span>Заблокированные</span>
+                <div class="admin-stat-icon red">
+                    <i class="bi bi-shield-lock"></i>
                 </div>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body p-4">
-                    <p class="text-muted mb-2">
-                        Администраторы
-                    </p>
-
-                    <h2 class="fw-bold text-success">
-                        @Model.TotalAdmins
-                    </h2>
-
-                    <span class="text-secondary">
-                        Пользователи с ролью Admin
-                    </span>
-                </div>
-            </div>
+            <div class="admin-stat-value">@Model.LockedStudents</div>
+            <div class="admin-stat-description">Заблокированные студенты</div>
         </div>
 
     </div>
 
-    <div class="card border-0 shadow-sm">
+    <div class="admin-period-grid">
 
-        <div class="card-header bg-white py-3">
-            <h5 class="mb-0 fw-bold">
-                Последние добавленные студенты
-            </h5>
+        <div class="admin-period-card">
+            <div class="admin-period-icon">
+                <i class="bi bi-calendar-week"></i>
+            </div>
+            <div>
+                <span>Новые пользователи за 7 дней</span>
+                <strong>@Model.NewUsersLast7Days</strong>
+            </div>
         </div>
 
-        <div class="card-body p-0">
+        <div class="admin-period-card">
+            <div class="admin-period-icon">
+                <i class="bi bi-calendar-month"></i>
+            </div>
+            <div>
+                <span>Новые пользователи за 30 дней</span>
+                <strong>@Model.NewUsersLast30Days</strong>
+            </div>
+        </div>
 
-            @if (Model.RecentStudents.Count == 0)
-            {
-                <div class="text-center py-5">
-                    <h5>Пока нет студентов</h5>
+        <div class="admin-period-card">
+            <div class="admin-period-icon">
+                <i class="bi bi-person-gear"></i>
+            </div>
+            <div>
+                <span>Администраторы</span>
+                <strong>@Model.TotalAdmins</strong>
+            </div>
+        </div>
 
-                    <p class="text-muted mb-0">
-                        Зарегистрированные студенты появятся здесь.
-                    </p>
+    </div>
+
+    <div class="admin-analytics-grid">
+
+        <section class="admin-panel registration-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h3>Динамика регистраций</h3>
+                    <p>Количество новых пользователей за последние 12 месяцев</p>
                 </div>
-            }
-            else
-            {
-                <div class="table-responsive">
+                <span class="admin-panel-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </span>
+            </div>
 
-                    <table class="table table-hover align-middle mb-0">
+            <div class="admin-chart-container">
+                <canvas id="registrationChart"></canvas>
+            </div>
+        </section>
 
-                        <thead class="table-light">
+        <section class="admin-panel roles-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h3>Распределение ролей</h3>
+                    <p>Состав пользователей системы</p>
+                </div>
+            </div>
+
+            <div class="admin-role-chart">
+                <canvas id="roleChart"></canvas>
+            </div>
+
+            <div class="admin-role-legend">
+                @for (int i = 0; i < Model.RoleLabels.Count; i++)
+                {
+                    <div class="admin-role-item">
+                        <span>@Model.RoleLabels[i]</span>
+                        <strong>@Model.RoleCounts[i]</strong>
+                    </div>
+                }
+            </div>
+        </section>
+
+    </div>
+
+    <section class="admin-panel admin-table-panel">
+
+        <div class="admin-panel-heading">
+            <div>
+                <h3>Последние регистрации</h3>
+                <p>Недавно добавленные студенты</p>
+            </div>
+
+            <a asp-controller="Students"
+               asp-action="Index"
+               class="admin-text-link">
+                Все студенты
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        @if (Model.RecentStudents.Count == 0)
+        {
+            <div class="admin-empty">
+                <i class="bi bi-people"></i>
+                <h4>Пока нет студентов</h4>
+                <p>Новые регистрации появятся здесь.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Студент</th>
+                            <th>Email</th>
+                            <th>Дата регистрации</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in Model.RecentStudents)
+                        {
                             <tr>
-                                <th class="ps-4">Имя</th>
-                                <th>Email</th>
-                                <th>Дата регистрации</th>
+                                <td>
+                                    <div class="admin-student-name">
+                                        <div class="admin-avatar">
+                                            @(
+                                                !string.IsNullOrWhiteSpace(student.FirstName)
+                                                    ? student.FirstName.Substring(0, 1).ToUpper()
+                                                    : "?"
+                                            )
+                                        </div>
+                                        <strong>@student.FullName</strong>
+                                    </div>
+                                </td>
+                                <td>@student.Email</td>
+                                <td>
+                                    @(student.CreatedAt?.ToLocalTime().ToString("dd.MM.yyyy") ?? "Не указана")
+                                </td>
+                                <td>
+                                    <span class="admin-status-badge">
+                                        Зарегистрирован
+                                    </span>
+                                </td>
                             </tr>
-                        </thead>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
 
-                        <tbody>
-                            @foreach (var student in Model.RecentStudents)
-                            {
-                                <tr>
-                                    <td class="ps-4 fw-semibold">
-                                        @student.FullName
-                                    </td>
+    </section>
 
-                                    <td>
-                                        @student.Email
-                                    </td>
-                                    <td>
-                                        @(student.CreatedAt?.ToLocalTime().ToString("dd.MM.yyyy") ?? "Не указана")
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
+    <section class="admin-panel admin-activity-panel">
 
-                    </table>
+        <div class="admin-panel-heading">
+            <div>
+                <h3>Последние действия</h3>
+                <p>История операций администраторов</p>
+            </div>
 
-                </div>
-            }
-
+            <a asp-controller="Admin"
+               asp-action="Activity"
+               class="admin-text-link">
+                Весь журнал
+                <i class="bi bi-arrow-right"></i>
+            </a>
         </div>
-    </div>
 
-    <div class="mt-4 d-flex gap-2 flex-wrap">
+        @if (Model.RecentActivities.Count == 0)
+        {
+            <div class="admin-empty">
+                <i class="bi bi-clock-history"></i>
+                <h4>Действий пока нет</h4>
+                <p>Операции администраторов появятся здесь.</p>
+            </div>
+        }
+        else
+        {
+            <div class="admin-activity-list">
+                @foreach (var activity in Model.RecentActivities)
+                {
+                    <div class="admin-activity-item">
+                        <div class="admin-activity-icon">
+                            <i class="bi bi-activity"></i>
+                        </div>
+
+                        <div class="admin-activity-content">
+                            <strong>@activity.Description</strong>
+                            <span>
+                                @activity.AdminEmail
+                                ·
+                                @activity.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                            </span>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+    </section>
+
+    <div class="admin-quick-actions">
 
         <a asp-controller="Students"
            asp-action="Index"
-           class="btn btn-primary">
-            Управление студентами
+           class="admin-quick-action">
+            <i class="bi bi-people"></i>
+            <span>
+                <strong>Управление студентами</strong>
+                <small>Просмотр, редактирование и блокировка</small>
+            </span>
+            <i class="bi bi-arrow-up-right"></i>
         </a>
 
         <a asp-controller="Admin"
            asp-action="Activity"
-           class="btn btn-outline-primary">
-            Журнал действий
-        </a>
-
-        <a asp-controller="Home"
-           asp-action="Index"
-           class="btn btn-outline-secondary">
-            На главную
+           class="admin-quick-action">
+            <i class="bi bi-journal-text"></i>
+            <span>
+                <strong>Журнал действий</strong>
+                <small>Контроль операций системы</small>
+            </span>
+            <i class="bi bi-arrow-up-right"></i>
         </a>
 
     </div>
 
 </div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const registrationLabels = @Html.Raw(registrationLabels);
+            const registrationData = @Html.Raw(registrationData);
+
+            const roleLabels = @Html.Raw(roleLabels);
+            const roleData = @Html.Raw(roleData);
+
+            const registrationCanvas =
+                document.getElementById("registrationChart");
+
+            if (registrationCanvas && typeof Chart !== "undefined") {
+                new Chart(registrationCanvas, {
+                    type: "line",
+                    data: {
+                        labels: registrationLabels,
+                        datasets: [{
+                            label: "Регистрации",
+                            data: registrationData,
+                            borderColor: "#3978E8",
+                            backgroundColor: "rgba(57, 120, 232, 0.12)",
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.38,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            },
+                            x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const roleCanvas = document.getElementById("roleChart");
+
+            if (roleCanvas && typeof Chart !== "undefined") {
+                new Chart(roleCanvas, {
+                    type: "doughnut",
+                    data: {
+                        labels: roleLabels,
+                        datasets: [{
+                            data: roleData,
+                            backgroundColor: ["#3978E8", "#8B6CE8"],
+                            borderWidth: 0,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "72%",
+                        plugins: {
+                            legend: { display: false }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

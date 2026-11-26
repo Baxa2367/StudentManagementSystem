@@ -1,8 +1,364 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model StudentManagementSystem.ViewModels.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Главная";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-section">
+    <div class="hero-decoration hero-decoration-one"></div>
+    <div class="hero-decoration hero-decoration-two"></div>
+
+    <div class="container hero-container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+                <div class="hero-label">
+                    <span class="status-dot"></span>
+                    ЦИФРОВАЯ ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА
+                </div>
+
+                <h1>
+                    Управление студентами.
+                    <span>Новый уровень организации.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Единая платформа для управления студентами,
+                    образовательными данными и административными процессами.
+                    Всё необходимое для эффективной организации учебного процесса
+                    в одном месте.
+                </p>
+
+                <div class="hero-buttons">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="btn btn-hero-primary"
+                           asp-controller="Students"
+                           asp-action="Index">
+                            Перейти к студентам
+                            <span>→</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-hero-primary"
+                           asp-controller="Account"
+                           asp-action="Register">
+                            Начать работу
+                            <span>→</span>
+                        </a>
+
+                        <a class="btn btn-hero-secondary"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Войти в систему
+                        </a>
+                    }
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-line"></div>
+                    <span>Единое пространство для управления образовательными данными</span>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="dashboard-preview">
+                    <div class="preview-topbar">
+                        <div class="preview-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span>STUDENT MANAGEMENT</span>
+                        <span class="preview-status">ONLINE</span>
+                    </div>
+
+                    <div class="preview-content">
+                        <div class="preview-heading">
+                            <div>
+                                <small>ПАНЕЛЬ УПРАВЛЕНИЯ</small>
+                                <h4>Обзор системы</h4>
+                            </div>
+                            <div class="preview-avatar">A</div>
+                        </div>
+
+                        <div class="preview-stat-grid">
+                            <div class="preview-stat">
+                                <span class="stat-icon blue">01</span>
+                                <small>Студенты</small>
+                                <strong>Управление</strong>
+                                <span class="stat-caption">Список и профили</span>
+                            </div>
+
+                            <div class="preview-stat">
+                                <span class="stat-icon purple">02</span>
+                                <small>Безопасность</small>
+                                <strong>Identity</strong>
+                                <span class="stat-caption">Защита аккаунтов</span>
+                            </div>
+
+                            <div class="preview-stat">
+                                <span class="stat-icon green">03</span>
+                                <small>Доступ</small>
+                                <strong>Роли</strong>
+                                <span class="stat-caption">Admin / Student</span>
+                            </div>
+
+                            <div class="preview-stat">
+                                <span class="stat-icon orange">04</span>
+                                <small>Хранение</small>
+                                <strong>PostgreSQL</strong>
+                                <span class="stat-caption">Данные системы</span>
+                            </div>
+                        </div>
+
+                        <div class="preview-bottom">
+                            <span class="preview-bottom-indicator"></span>
+                            Система готова к работе
+                            <span class="preview-bottom-right">v1.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="floating-note">
+                    <span class="floating-note-icon">✓</span>
+                    <div>
+                        <strong>Безопасный доступ</strong>
+                        <small>Контроль пользовательских ролей</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section class="live-statistics">
+    <div class="container">
+        <div class="statistics-heading">
+            <div>
+                <span class="section-eyebrow">СИСТЕМА В РЕАЛЬНОМ ВРЕМЕНИ</span>
+                <h2>Платформа в цифрах</h2>
+            </div>
+            <span class="live-indicator">
+                <span></span>
+                Данные из PostgreSQL
+            </span>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <div class="live-stat-card">
+                    <div class="live-stat-icon blue">ST</div>
+                    <span>Студенты</span>
+                    <strong>@Model.TotalStudents</strong>
+                    <small>Зарегистрировано в системе</small>
+                </div>
+            </div>
+
+            @if (Model.IsAdmin)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="live-stat-card">
+                        <div class="live-stat-icon purple">US</div>
+                        <span>Все пользователи</span>
+                        <strong>@Model.TotalUsers</strong>
+                        <small>Общее количество аккаунтов</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="live-stat-card">
+                        <div class="live-stat-icon green">AD</div>
+                        <span>Администраторы</span>
+                        <strong>@Model.TotalAdmins</strong>
+                        <small>Аккаунты с ролью Admin</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="live-stat-card">
+                        <div class="live-stat-icon orange">LK</div>
+                        <span>Заблокированные</span>
+                        <strong>@Model.LockedUsers</strong>
+                        <small>Аккаунты с активной блокировкой</small>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+@if (Model.IsAdmin)
+{
+    <section class="activity-section">
+        <div class="container">
+            <div class="activity-heading">
+                <div>
+                    <span class="section-eyebrow">АДМИНИСТРАТИВНЫЙ КОНТРОЛЬ</span>
+                    <h2>Последняя активность</h2>
+                </div>
+
+                <a asp-controller="Admin"
+                   asp-action="Activity"
+                   class="activity-all-link">
+                    Весь журнал →
+                </a>
+            </div>
+
+            @if (Model.RecentActivities.Any())
+            {
+                <div class="activity-list">
+                    @foreach (var activity in Model.RecentActivities)
+                    {
+                        <div class="activity-item">
+                            <div class="activity-marker"></div>
+
+                            <div class="activity-description">
+                                <strong>@activity.Action</strong>
+                                <span>@activity.Description</span>
+                                <small>
+                                    Администратор: @activity.AdminEmail
+                                </small>
+                            </div>
+
+                            <time>
+                                @activity.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                            </time>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="activity-empty">
+                    <strong>Пока нет административных действий</strong>
+                    <p>Здесь будут отображаться последние события системы.</p>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="features-section" id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-eyebrow">ВОЗМОЖНОСТИ ПЛАТФОРМЫ</span>
+            <h2>Всё необходимое для управления</h2>
+            <p>
+                Инструменты, которые помогают организовать работу
+                с образовательными данными в единой системе.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon feature-blue">01</div>
+                    <h3>Управление студентами</h3>
+                    <p>
+                        Просмотр списка студентов, работа с профилями
+                        и управление информацией об обучающихся.
+                    </p>
+                    <a asp-controller="Students" asp-action="Index">
+                        Подробнее <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon feature-purple">02</div>
+                    <h3>Система авторизации</h3>
+                    <p>
+                        Регистрация, вход в аккаунт и безопасное
+                        управление пользовательскими сессиями.
+                    </p>
+                    <a asp-controller="Account" asp-action="Login">
+                        Подробнее <span>→</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon feature-green">03</div>
+                    <h3>Роли и безопасность</h3>
+                    <p>
+                        Разграничение доступа между администраторами
+                        и студентами с помощью ASP.NET Core Identity.
+                    </p>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index">
+                            Панель администратора <span>→</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="#about">Подробнее <span>→</span></a>
+                    }
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon feature-orange">04</div>
+                    <h3>Администрирование</h3>
+                    <p>
+                        Контроль пользователей, управление доступом
+                        и просмотр административной активности.
+                    </p>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index">
+                            Открыть панель <span>→</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="#about">Подробнее <span>→</span></a>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="about-panel">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="section-eyebrow">О ПРОЕКТЕ</span>
+                    <h2>Образовательные процессы в единой цифровой среде</h2>
+                    <p>
+                        Student Management System — веб-приложение,
+                        разработанное для централизованного управления
+                        информацией о студентах. Система объединяет
+                        инструменты авторизации, ролевого доступа,
+                        управления пользовательскими данными и
+                        административного контроля.
+                    </p>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="about-tech">
+                        <span>ТЕХНОЛОГИЧЕСКАЯ ОСНОВА</span>
+                        <div class="tech-tags">
+                            <span>ASP.NET Core 8</span>
+                            <span>C#</span>
+                            <span>PostgreSQL</span>
+                            <span>Entity Framework Core</span>
+                            <span>Bootstrap 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
