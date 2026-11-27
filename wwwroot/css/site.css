@@ -1648,3 +1648,1693 @@ main {
 .admin-period-card:hover .admin-period-icon i {
     transform: scale(1.12);
 }
+
+
+/* ==========================================
+   STUDENTMS COMMUNITY
+========================================== */
+
+.community-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 0 60px;
+    color: #18243b;
+}
+
+.community-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    padding: 48px;
+    border-radius: 24px;
+    background: linear-gradient(115deg, #142b50, #2459a5);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.community-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.community-eyebrow,
+.community-section-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #75a9ff;
+}
+
+.community-hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 18px 0;
+    color: white;
+}
+
+.community-hero p {
+    color: #d4e2f8;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.community-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.community-primary-button,
+.community-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 19px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.community-primary-button {
+    background: white;
+    color: #2459a5;
+}
+
+.community-secondary-button {
+    color: white;
+    border: 1px solid rgba(255,255,255,.4);
+}
+
+    .community-primary-button:hover,
+    .community-secondary-button:hover {
+        transform: translateY(-2px);
+        color: inherit;
+    }
+
+.community-hero-decoration {
+    position: absolute;
+    right: 7%;
+    font-size: 210px;
+    color: rgba(255,255,255,.08);
+    transform: rotate(-12deg);
+}
+
+.community-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 24px 0 42px;
+}
+
+.community-stat {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    box-shadow: 0 4px 18px rgba(25,45,80,.035);
+}
+
+    .community-stat > i {
+        color: #3978e8;
+        font-size: 28px;
+    }
+
+    .community-stat div {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .community-stat strong {
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .community-stat span {
+        color: #7a879a;
+        font-size: 13px;
+    }
+
+.community-section {
+    margin-bottom: 38px;
+    min-width: 0;
+}
+
+.community-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+    .community-section-heading h2 {
+        font-size: 25px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .community-section-heading p {
+        color: #8490a1;
+        font-size: 14px;
+        margin: 0;
+    }
+
+.community-news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.community-news-card {
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: .25s ease;
+}
+
+    .community-news-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(25,45,80,.09);
+    }
+
+.community-news-image,
+.community-news-placeholder {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.community-news-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #edf4ff;
+    color: #3978e8;
+    font-size: 48px;
+}
+
+.community-news-body {
+    padding: 20px;
+}
+
+.community-news-meta,
+.community-discussion-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #3978e8;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.community-news-body h3 {
+    font-size: 18px;
+    font-weight: 750;
+    margin: 13px 0 9px;
+}
+
+.community-news-body > p {
+    font-size: 13px;
+    color: #78869a;
+    line-height: 1.65;
+    min-height: 43px;
+}
+
+.community-news-footer {
+    border-top: 1px solid #edf0f5;
+    padding-top: 14px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #8792a3;
+    font-size: 11px;
+}
+
+.community-pinned {
+    color: #b7791f;
+}
+
+.community-locked {
+    color: #c05656;
+}
+
+.community-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+    align-items: start;
+}
+
+.community-discussion-list {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.community-discussion {
+    display: flex;
+    gap: 17px;
+    padding: 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+    .community-discussion:last-child {
+        border-bottom: 0;
+    }
+
+.community-discussion-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #edf4ff;
+    color: #3978e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.community-discussion-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.community-discussion h3 {
+    font-size: 17px;
+    font-weight: 750;
+    margin: 10px 0 7px;
+}
+
+.community-discussion-main > p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #77859a;
+    margin-bottom: 13px;
+    overflow-wrap: anywhere;
+}
+
+.community-discussion-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: #8a96a6;
+    font-size: 11px;
+}
+
+    .community-discussion-footer span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+.community-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.community-sidebar-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 16px;
+}
+
+.community-sidebar-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
+}
+
+    .community-sidebar-heading i {
+        color: #3978e8;
+        font-size: 22px;
+    }
+
+    .community-sidebar-heading h3 {
+        font-size: 17px;
+        font-weight: 750;
+        margin: 0;
+    }
+
+.community-event {
+    display: flex;
+    gap: 13px;
+    padding: 15px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.community-event-date {
+    width: 48px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #edf4ff;
+    color: #3978e8;
+}
+
+    .community-event-date strong {
+        font-size: 20px;
+    }
+
+    .community-event-date span {
+        font-size: 10px;
+        text-transform: uppercase;
+    }
+
+.community-event-info h4 {
+    font-size: 13px;
+    font-weight: 750;
+    margin: 2px 0 8px;
+}
+
+.community-event-info p {
+    font-size: 11px;
+    color: #8490a1;
+    margin: 4px 0;
+}
+
+.community-guidelines > i {
+    font-size: 30px;
+    color: #3978e8;
+}
+
+.community-guidelines h3 {
+    font-size: 17px;
+    font-weight: 750;
+    margin: 12px 0 8px;
+}
+
+.community-guidelines p {
+    color: #8490a1;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.community-empty,
+.community-sidebar-empty {
+    padding: 35px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed #dce4ef;
+    border-radius: 16px;
+    color: #8793a4;
+}
+
+    .community-empty > i,
+    .community-sidebar-empty > i {
+        font-size: 35px;
+        color: #3978e8;
+    }
+
+    .community-empty h3 {
+        font-size: 17px;
+        color: #34435a;
+        margin: 12px 0 7px;
+    }
+
+    .community-empty p,
+    .community-sidebar-empty p {
+        font-size: 13px;
+        margin: 0;
+    }
+
+@media (max-width: 1000px) {
+    .community-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .community-content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .community-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .community-page {
+        padding-top: 15px;
+    }
+
+    .community-hero {
+        padding: 30px 23px;
+        min-height: 280px;
+    }
+
+    .community-hero-decoration {
+        font-size: 120px;
+        right: 0;
+        bottom: 0;
+    }
+
+    .community-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .community-statistics {
+        gap: 10px;
+    }
+
+    .community-stat {
+        padding: 15px;
+        gap: 10px;
+    }
+
+        .community-stat strong {
+            font-size: 21px;
+        }
+
+    .community-news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .community-sidebar {
+        display: flex;
+    }
+
+    .community-discussion {
+        padding: 17px 13px;
+    }
+
+    .community-discussion-footer {
+        gap: 10px;
+    }
+}
+
+
+/* ================================
+   COMMUNITY FORUM
+================================ */
+
+.community-form-page,
+.community-details-page {
+    max-width: 1000px;
+    margin: 45px auto;
+    padding: 0 18px;
+}
+
+.community-form-header {
+    margin-bottom: 28px;
+}
+
+    .community-form-header h1,
+    .community-post-detail h1 {
+        color: #14213d;
+        font-size: clamp(30px, 4vw, 42px);
+        font-weight: 800;
+        letter-spacing: -1.3px;
+        margin: 12px 0;
+    }
+
+    .community-form-header p {
+        color: #718096;
+        font-size: 16px;
+    }
+
+.community-eyebrow {
+    display: block;
+    color: #4776e6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 18px;
+}
+
+.community-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+    .community-back-link:hover {
+        color: #315fce;
+    }
+
+.community-form-card,
+.community-post-detail,
+.community-comments {
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 35px rgba(20, 33, 61, .045);
+}
+
+    .community-form-card .form-label {
+        color: #263650;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+.community-input {
+    min-height: 48px;
+    border: 1px solid #e0e7f0;
+    border-radius: 11px;
+    padding: 12px 15px;
+    background: #fbfcfe;
+}
+
+    .community-input:focus {
+        background: #fff;
+        border-color: #6488e8;
+        box-shadow: 0 0 0 4px rgba(71, 118, 230, .10);
+    }
+
+textarea.community-input {
+    min-height: 190px;
+    resize: vertical;
+}
+
+.community-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+}
+
+    .community-form-footer > span {
+        color: #8290a5;
+        font-size: 13px;
+    }
+
+.community-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #315fce;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 12px 21px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+    .community-submit-btn:hover {
+        background: #244da9;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+.community-post-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.community-category,
+.community-pin,
+.community-locked {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.community-category {
+    background: #edf3ff;
+    color: #315fce;
+}
+
+.community-pin {
+    background: #fff5df;
+    color: #a66b00;
+}
+
+.community-locked {
+    background: #f1f3f6;
+    color: #667085;
+}
+
+.community-post-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 28px;
+}
+
+.community-avatar,
+.community-comment-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #edf3ff;
+    color: #315fce;
+    border-radius: 50%;
+    font-size: 20px;
+}
+
+.community-post-author strong,
+.community-post-author span {
+    display: block;
+}
+
+.community-post-author strong {
+    color: #24344d;
+    font-size: 14px;
+}
+
+.community-post-author span {
+    color: #8793a5;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.community-post-content {
+    color: #46546a;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-bottom: 28px;
+}
+
+.community-post-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+    color: #7b8798;
+    font-size: 14px;
+}
+
+    .community-post-actions form {
+        margin: 0;
+    }
+
+    .community-post-actions > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+.community-like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+    padding: 9px 13px;
+    background: #fff;
+    color: #64748b;
+    font-weight: 600;
+}
+
+    .community-like-btn.liked {
+        color: #d94c69;
+        background: #fff1f3;
+        border-color: #ffd9df;
+    }
+
+.community-comments {
+    margin-top: 25px;
+}
+
+.community-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+    .community-section-heading h2 {
+        color: #172943;
+        font-size: 25px;
+        font-weight: 800;
+        margin: 5px 0 0;
+    }
+
+.community-comment-counter {
+    background: #edf3ff;
+    color: #315fce;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.community-comment-form {
+    background: #f8faff;
+    border: 1px solid #e8edf7;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+}
+
+    .community-comment-form textarea,
+    .community-reply-form textarea {
+        border-radius: 10px;
+        border-color: #e0e7f0;
+        resize: vertical;
+    }
+
+.community-login-notice {
+    padding: 17px;
+    background: #f5f8ff;
+    border-radius: 12px;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+    .community-login-notice a {
+        color: #315fce;
+        font-weight: 700;
+    }
+
+.community-comment {
+    display: flex;
+    gap: 14px;
+    padding: 22px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+    .community-comment:last-child {
+        border-bottom: none;
+    }
+
+.community-comment-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.community-comment-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+    .community-comment-heading strong {
+        color: #273750;
+        font-size: 14px;
+    }
+
+    .community-comment-heading span {
+        color: #9aa4b2;
+        font-size: 12px;
+    }
+
+.community-comment-body > p,
+.community-reply > p {
+    color: #56647a;
+    line-height: 1.7;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.community-reply-trigger {
+    border: none;
+    background: transparent;
+    padding: 5px 0;
+    color: #4776d9;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.community-reply-form {
+    margin-top: 12px;
+    padding: 13px;
+    background: #f8faff;
+    border-radius: 12px;
+}
+
+.community-reply {
+    margin-top: 15px;
+    margin-left: 15px;
+    padding: 15px;
+    border-left: 3px solid #d9e5ff;
+    background: #f8faff;
+    border-radius: 0 10px 10px 0;
+}
+
+.community-empty-comments {
+    text-align: center;
+    padding: 45px 15px;
+    color: #8a96a8;
+}
+
+    .community-empty-comments > i {
+        font-size: 35px;
+        color: #9bb4ed;
+    }
+
+    .community-empty-comments h3 {
+        color: #34445d;
+        font-size: 18px;
+        margin: 12px 0 5px;
+    }
+
+    .community-empty-comments p {
+        font-size: 14px;
+    }
+
+@media (max-width: 650px) {
+    .community-form-card,
+    .community-post-detail,
+    .community-comments {
+        padding: 19px;
+        border-radius: 15px;
+    }
+
+    .community-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+        .community-form-footer .community-submit-btn {
+            width: 100%;
+        }
+
+    .community-post-detail h1 {
+        font-size: 29px;
+    }
+
+    .community-comment {
+        gap: 10px;
+    }
+}
+
+.community-discussion-title a {
+    color: #172943;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+    .community-discussion-title a:hover {
+        color: #315fce;
+    }
+
+.community-discussion-open {
+    margin-top: 13px;
+}
+
+    .community-discussion-open a {
+        color: #315fce;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+        .community-discussion-open a:hover {
+            color: #244da9;
+        }
+
+    .community-discussion-open i {
+        margin-left: 5px;
+    }
+/* =========================================
+   COMMUNITY ADMINISTRATION
+========================================= */
+
+.community-admin-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 30px 0 60px;
+    color: #172943;
+}
+
+.community-admin-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 42px;
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(120deg, #142b4c, #244f85);
+    margin-bottom: 25px;
+}
+
+.community-admin-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #a9c9f7;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.community-admin-hero h1,
+.community-admin-page-header h1 {
+    margin: 0 0 12px;
+    font-size: clamp(27px, 4vw, 36px);
+    font-weight: 800;
+}
+
+.community-admin-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: #d0def0;
+    line-height: 1.7;
+}
+
+.community-admin-hero-icon {
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 26px;
+    background: rgba(255,255,255,.1);
+    font-size: 43px;
+}
+
+.community-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.community-admin-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 45px;
+    padding: 11px 19px;
+    border: 1px solid #dce4ef;
+    border-radius: 11px;
+    background: #fff;
+    color: #243b5b;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+    .community-admin-action:hover {
+        transform: translateY(-2px);
+        border-color: #315fce;
+        color: #315fce;
+    }
+
+    .community-admin-action.primary {
+        border-color: #315fce;
+        background: #315fce;
+        color: #fff;
+    }
+
+        .community-admin-action.primary:hover {
+            background: #244da9;
+            color: #fff;
+        }
+
+.community-admin-section-heading {
+    margin-bottom: 18px;
+}
+
+    .community-admin-section-heading h2,
+    .community-admin-panel-heading h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .community-admin-section-heading p,
+    .community-admin-panel-heading p {
+        margin: 5px 0 0;
+        color: #8290a3;
+        font-size: 13px;
+    }
+
+.community-admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.community-admin-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 120px;
+    padding: 21px;
+    border: 1px solid #e8edf4;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(26, 48, 79, .035);
+}
+
+.community-admin-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    font-size: 21px;
+}
+
+    .community-admin-stat-icon.blue {
+        background: #e9f0ff;
+        color: #315fce;
+    }
+
+    .community-admin-stat-icon.green {
+        background: #e5f7ed;
+        color: #24945b;
+    }
+
+    .community-admin-stat-icon.orange {
+        background: #fff2df;
+        color: #d68a24;
+    }
+
+    .community-admin-stat-icon.purple {
+        background: #f0eaff;
+        color: #8056c7;
+    }
+
+    .community-admin-stat-icon.cyan {
+        background: #e2f7fa;
+        color: #2495a5;
+    }
+
+    .community-admin-stat-icon.pink {
+        background: #ffedf3;
+        color: #d65a85;
+    }
+
+.community-admin-stat span,
+.community-admin-stat small {
+    display: block;
+    color: #8290a3;
+    font-size: 12px;
+}
+
+.community-admin-stat strong {
+    display: block;
+    margin: 4px 0;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.community-admin-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    gap: 20px;
+}
+
+.community-admin-panel {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(26, 48, 79, .035);
+}
+
+.community-admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+    .community-admin-panel-heading > i {
+        color: #315fce;
+        font-size: 24px;
+    }
+
+.community-admin-activity-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.community-admin-activity {
+    display: flex;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+    .community-admin-activity:last-child {
+        border-bottom: 0;
+    }
+
+.community-admin-activity-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #edf3ff;
+    color: #315fce;
+}
+
+.community-admin-activity-content strong,
+.community-admin-activity-content span {
+    display: block;
+}
+
+.community-admin-activity-content strong {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.community-admin-activity-content span {
+    margin-top: 5px;
+    color: #8793a5;
+    font-size: 11px;
+}
+
+.community-admin-quick-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f5;
+    color: #172943;
+    text-decoration: none;
+}
+
+    .community-admin-quick-link:last-child {
+        border-bottom: 0;
+    }
+
+    .community-admin-quick-link > span {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #edf3ff;
+        color: #315fce;
+        font-size: 18px;
+    }
+
+    .community-admin-quick-link > div {
+        flex: 1;
+    }
+
+    .community-admin-quick-link strong,
+    .community-admin-quick-link small {
+        display: block;
+    }
+
+    .community-admin-quick-link strong {
+        font-size: 13px;
+    }
+
+    .community-admin-quick-link small {
+        margin-top: 4px;
+        color: #8793a5;
+        font-size: 11px;
+    }
+
+    .community-admin-quick-link > i {
+        color: #9ba8b8;
+    }
+
+    .community-admin-quick-link:hover {
+        color: #315fce;
+    }
+
+.community-admin-empty {
+    padding: 45px 20px;
+    text-align: center;
+    color: #8290a3;
+}
+
+    .community-admin-empty > i {
+        font-size: 38px;
+        color: #b6c4d7;
+    }
+
+    .community-admin-empty h3 {
+        margin: 12px 0 7px;
+        color: #243b5b;
+        font-size: 18px;
+    }
+
+    .community-admin-empty p {
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+.community-admin-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+    .community-admin-page-header p {
+        margin: 0;
+        color: #8290a3;
+    }
+
+.community-admin-back {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #315fce;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+    .community-admin-back:hover {
+        color: #244da9;
+    }
+
+.community-admin-news-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+    .community-admin-news-summary > div {
+        padding: 20px;
+        border: 1px solid #e8edf4;
+        border-radius: 15px;
+        background: #fff;
+    }
+
+    .community-admin-news-summary span,
+    .community-admin-news-summary strong {
+        display: block;
+    }
+
+    .community-admin-news-summary span {
+        color: #8290a3;
+        font-size: 12px;
+    }
+
+    .community-admin-news-summary strong {
+        margin-top: 7px;
+        font-size: 27px;
+    }
+
+.community-admin-table-wrap {
+    overflow-x: auto;
+}
+
+.community-admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+    .community-admin-table th {
+        padding: 13px 12px;
+        background: #f7f9fc;
+        color: #8290a3;
+        font-size: 11px;
+        font-weight: 800;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .community-admin-table td {
+        padding: 17px 12px;
+        border-bottom: 1px solid #edf0f5;
+        vertical-align: middle;
+        font-size: 13px;
+    }
+
+.community-admin-news-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    max-width: 340px;
+}
+
+    .community-admin-news-title strong {
+        line-height: 1.5;
+    }
+
+.community-admin-muted {
+    display: block;
+    margin-top: 5px;
+    color: #8b98a9;
+    font-size: 11px;
+}
+
+.pinned-icon {
+    color: #d18b28;
+}
+
+.community-admin-category {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #f0f4fa;
+    color: #52647e;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.community-admin-status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+    .community-admin-status.published {
+        background: #e7f7ee;
+        color: #238653;
+    }
+
+    .community-admin-status.draft {
+        background: #fff3df;
+        color: #bd7b1e;
+    }
+
+.community-admin-date {
+    color: #687990;
+    white-space: nowrap;
+}
+
+.community-admin-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .community-admin-row-actions form {
+        display: inline-flex;
+        margin: 0;
+    }
+
+.community-admin-icon-button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e4eaf2;
+    border-radius: 9px;
+    background: #fff;
+    color: #52647e;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+    .community-admin-icon-button:hover {
+        border-color: #315fce;
+        background: #edf3ff;
+        color: #315fce;
+    }
+
+    .community-admin-icon-button.danger:hover {
+        border-color: #e5a2a2;
+        background: #fff0f0;
+        color: #d33f3f;
+    }
+
+.community-admin-alert {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px 17px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .community-admin-alert.success {
+        border: 1px solid #c9ead7;
+        background: #effaf3;
+        color: #238653;
+    }
+
+.community-admin-editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    align-items: start;
+    gap: 20px;
+}
+
+.community-admin-editor {
+    padding: 30px;
+}
+
+.community-admin-form-group {
+    margin-bottom: 22px;
+}
+
+    .community-admin-form-group label {
+        display: block;
+        margin-bottom: 9px;
+        color: #263b58;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+.community-admin-input {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #dfe6ef;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #172943;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+    .community-admin-input:focus {
+        border-color: #5680dc;
+        box-shadow: 0 0 0 3px rgba(49, 95, 206, .1);
+    }
+
+    .community-admin-input::placeholder {
+        color: #a5afbd;
+    }
+
+.community-admin-content-input {
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.community-admin-form-group > span {
+    display: block;
+    margin-top: 6px;
+    color: #d33f3f;
+    font-size: 12px;
+}
+
+.community-admin-form-group > small {
+    display: block;
+    margin-top: 6px;
+    color: #8b98a9;
+    font-size: 11px;
+}
+
+.community-admin-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.community-admin-editor-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.community-admin-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+
+    .community-admin-check input {
+        width: 17px;
+        height: 17px;
+        margin-top: 2px;
+        accent-color: #315fce;
+    }
+
+    .community-admin-check strong,
+    .community-admin-check small {
+        display: block;
+    }
+
+    .community-admin-check strong {
+        color: #263b58;
+        font-size: 12px;
+    }
+
+    .community-admin-check small {
+        margin-top: 4px;
+        color: #8b98a9;
+        font-size: 11px;
+    }
+
+.community-admin-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.community-admin-cancel {
+    padding: 12px 17px;
+    color: #687990;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.community-admin-editor-aside .community-admin-panel {
+    padding: 23px;
+}
+
+.community-admin-aside-icon {
+    color: #315fce;
+    font-size: 27px;
+}
+
+.community-admin-editor-aside h3 {
+    margin: 13px 0 8px;
+    font-size: 17px;
+}
+
+.community-admin-editor-aside p,
+.community-admin-editor-aside li {
+    color: #7c8ba0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.community-admin-editor-aside ul {
+    padding-left: 18px;
+}
+
+.community-admin-record-id {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f3f6fb;
+    color: #687990;
+    font-size: 12px;
+}
+
+.community-admin-validation {
+    margin-bottom: 15px;
+    color: #d33f3f;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .community-admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .community-admin-bottom,
+    .community-admin-editor-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .community-admin-page {
+        padding-top: 18px;
+    }
+
+    .community-admin-hero {
+        padding: 27px 22px;
+    }
+
+    .community-admin-hero-icon {
+        display: none;
+    }
+
+    .community-admin-stats,
+    .community-admin-news-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .community-admin-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .community-admin-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .community-admin-editor {
+        padding: 20px;
+    }
+
+    .community-admin-form-footer {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+        .community-admin-form-footer .community-admin-action {
+            width: 100%;
+        }
+
+    .community-admin-cancel {
+        text-align: center;
+    }
+
+    .community-admin-panel {
+        padding: 18px;
+    }
+}

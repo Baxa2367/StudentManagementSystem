@@ -55,6 +55,13 @@
                                    asp-controller="Profile"
                                    asp-action="Edit">Мой профиль</a>
                             </li>
+
+                            <a asp-controller="Community"
+                               asp-action="Index"
+                               class="nav-link">
+                                <i class="bi bi-people"></i>
+                                Сообщество
+                            </a>
                         }
 
                         <li class="nav-item">
@@ -77,6 +84,17 @@
                                     Администрирование
                                 </a>
                             }
+                            @if (User.Identity?.IsAuthenticated == true &&
+                                 User.IsInRole("Admin"))
+                            {
+                                <a asp-controller="CommunityAdmin"
+                                   asp-action="Index"
+                                   class="nav-link">
+                                    <i class="bi bi-shield-lock"></i>
+                                    Управление сообществом
+                                </a>
+                            }
+
 
                             <form asp-controller="Account"
                                   asp-action="Logout"

@@ -1,0 +1,385 @@
+﻿@model StudentManagementSystem.ViewModels.Community.CommunityIndexViewModel
+
+@{
+    ViewData["Title"] = "Сообщество";
+}
+
+<div class="community-page">
+
+    <section class="community-hero">
+        <div class="community-hero-content">
+
+            <span class="community-eyebrow">
+                STUDENTMS COMMUNITY
+            </span>
+
+            <h1>Студенческая жизнь<br />начинается здесь.</h1>
+
+            <p>
+                Новости университета, обсуждения, полезные знакомства
+                и события — всё в одном пространстве.
+            </p>
+
+            <div class="community-hero-actions">
+
+                <a href="#discussions" class="community-primary-button">
+                    <i class="bi bi-chat-dots"></i>
+                    Перейти к обсуждениям
+                </a>
+
+                <a href="#news" class="community-secondary-button">
+                    <i class="bi bi-newspaper"></i>
+                    Читать новости
+                </a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Community"
+                       asp-action="CreatePost"
+                       class="community-submit-btn">
+                        <i class="bi bi-plus-lg"></i>
+                        Новое обсуждение
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+        <div class="community-hero-decoration">
+            <i class="bi bi-mortarboard"></i>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="community-statistics">
+
+        <div class="community-stat">
+            <i class="bi bi-newspaper"></i>
+            <div>
+                <strong>@Model.TotalNews</strong>
+                <span>Новостей</span>
+            </div>
+        </div>
+
+        <div class="community-stat">
+            <i class="bi bi-chat-square-text"></i>
+            <div>
+                <strong>@Model.TotalDiscussions</strong>
+                <span>Обсуждений</span>
+            </div>
+        </div>
+
+        <div class="community-stat">
+            <i class="bi bi-chat-left-dots"></i>
+            <div>
+                <strong>@Model.TotalComments</strong>
+                <span>Комментариев</span>
+            </div>
+        </div>
+
+        <div class="community-stat">
+            <i class="bi bi-calendar-event"></i>
+            <div>
+                <strong>@Model.TotalEvents</strong>
+                <span>Предстоящих событий</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NEWS -->
+
+    <section class="community-section" id="news">
+
+        <div class="community-section-heading">
+            <div>
+                <span class="community-section-label">UNIVERSITY LIFE</span>
+                <h2>Новости университета</h2>
+                <p>Важные события и последние объявления.</p>
+            </div>
+        </div>
+
+        @if (Model.News.Count == 0)
+        {
+            <div class="community-empty">
+                <i class="bi bi-newspaper"></i>
+                <h3>Пока нет опубликованных новостей</h3>
+                <p>Здесь будут появляться официальные новости университета.</p>
+            </div>
+        }
+        else
+        {
+            <div class="community-news-grid">
+
+                @foreach (var item in Model.News)
+                {
+                    <article class="community-news-card">
+
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl"
+                                 alt="@item.Title"
+                                 class="community-news-image" />
+                        }
+                        else
+                        {
+                            <div class="community-news-placeholder">
+                                <i class="bi bi-building"></i>
+                            </div>
+                        }
+
+                        <div class="community-news-body">
+
+                            <div class="community-news-meta">
+                                <span>@item.Category</span>
+
+                                @if (item.IsPinned)
+                                {
+                                    <span class="community-pinned">
+                                        <i class="bi bi-pin-angle-fill"></i>
+                                        Важно
+                                    </span>
+                                }
+                            </div>
+
+                            <h3>@item.Title</h3>
+
+                            <p>@item.Summary</p>
+
+                            <div class="community-news-footer">
+                                <span>@item.Author</span>
+
+                                <time>
+                                    @item.PublishedAt.ToLocalTime().ToString("dd.MM.yyyy")
+                                </time>
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <!-- DISCUSSIONS AND EVENTS -->
+
+    <div class="community-content-grid">
+
+        <section class="community-section" id="discussions">
+
+            <div class="community-section-heading">
+
+                <div>
+                    <span class="community-section-label">STUDENT FORUM</span>
+                    <h2>Обсуждения студентов</h2>
+                    <p>
+                        Делитесь опытом, задавайте вопросы
+                        и помогайте друг другу.
+                    </p>
+                </div>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-controller="Community"
+                       asp-action="CreatePost"
+                       class="community-submit-btn">
+                        <i class="bi bi-plus-lg"></i>
+                        Создать тему
+                    </a>
+                }
+
+            </div>
+
+            @if (Model.ForumPosts.Count == 0)
+            {
+                <div class="community-empty">
+                    <i class="bi bi-chat-square-dots"></i>
+                    <h3>Обсуждений пока нет</h3>
+                    <p>Скоро здесь появятся первые студенческие темы.</p>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-action="CreatePost"
+                           class="community-submit-btn mt-3">
+                            Создать первое обсуждение
+                        </a>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="community-discussion-list">
+
+                    @foreach (var post in Model.ForumPosts)
+                    {
+                        <article class="community-discussion">
+
+                            <div class="community-discussion-avatar">
+                                <i class="bi bi-person"></i>
+                            </div>
+
+                            <div class="community-discussion-main">
+
+                                <div class="community-discussion-meta">
+
+                                    <span>@post.Category</span>
+
+                                    @if (post.IsPinned)
+                                    {
+                                        <span class="community-pinned">
+                                            <i class="bi bi-pin-angle-fill"></i>
+                                            Закреплено
+                                        </span>
+                                    }
+
+                                    @if (post.IsLocked)
+                                    {
+                                        <span class="community-locked">
+                                            <i class="bi bi-lock-fill"></i>
+                                            Закрыто
+                                        </span>
+                                    }
+
+                                </div>
+
+                                <h3 class="community-discussion-title">
+                                    <a asp-controller="Community"
+                                       asp-action="Details"
+                                       asp-route-id="@post.Id">
+                                        @post.Title
+                                    </a>
+                                </h3>
+
+                                <p>
+                                    @(post.Content.Length > 180
+                                        ? post.Content.Substring(0, 180) + "..."
+                                        : post.Content)
+                                </p>
+
+                                <div class="community-discussion-footer">
+
+                                    <span>
+                                        <i class="bi bi-person-circle"></i>
+                                        @post.Author
+                                    </span>
+
+                                    <span>
+                                        <i class="bi bi-clock"></i>
+                                        @post.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                    </span>
+
+                                    <span>
+                                        <i class="bi bi-chat"></i>
+                                        @post.CommentsCount
+                                    </span>
+
+                                    <span>
+                                        <i class="bi bi-heart"></i>
+                                        @post.ReactionsCount
+                                    </span>
+
+                                </div>
+
+                                <div class="community-discussion-open">
+
+                                    <a asp-controller="Community"
+                                       asp-action="Details"
+                                       asp-route-id="@post.Id">
+                                        Открыть обсуждение
+                                        <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+            }
+
+        </section>
+
+        <!-- SIDEBAR -->
+
+        <aside class="community-sidebar">
+
+            <section class="community-sidebar-card">
+
+                <div class="community-sidebar-heading">
+                    <i class="bi bi-calendar-event"></i>
+                    <h3>Предстоящие события</h3>
+                </div>
+
+                @if (Model.Events.Count == 0)
+                {
+                    <div class="community-sidebar-empty">
+                        <i class="bi bi-calendar2-x"></i>
+                        <p>Предстоящих мероприятий пока нет.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var item in Model.Events)
+                    {
+                        <div class="community-event">
+
+                            <div class="community-event-date">
+                                <strong>
+                                    @item.StartsAt.ToLocalTime().ToString("dd")
+                                </strong>
+
+                                <span>
+                                    @item.StartsAt.ToLocalTime().ToString("MMM")
+                                </span>
+                            </div>
+
+                            <div class="community-event-info">
+
+                                <h4>@item.Title</h4>
+
+                                <p>
+                                    <i class="bi bi-clock"></i>
+                                    @item.StartsAt.ToLocalTime().ToString("HH:mm")
+                                </p>
+
+                                @if (!string.IsNullOrWhiteSpace(item.Location))
+                                {
+                                    <p>
+                                        <i class="bi bi-geo-alt"></i>
+                                        @item.Location
+                                    </p>
+                                }
+
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </section>
+
+            <section class="community-sidebar-card community-guidelines">
+
+                <i class="bi bi-shield-check"></i>
+
+                <h3>Наше сообщество</h3>
+
+                <p>
+                    Уважайте других участников, помогайте студентам
+                    и поддерживайте конструктивное общение.
+                </p>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>

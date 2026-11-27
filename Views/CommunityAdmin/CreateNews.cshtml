@@ -1,0 +1,125 @@
+﻿@model StudentManagementSystem.ViewModels.Community.Admin.NewsEditorViewModel
+
+@{
+    ViewData["Title"] = "Создать новость";
+}
+
+<div class="community-admin-page">
+    <div class="community-admin-page-header">
+        <div>
+            <a asp-action="News" class="community-admin-back">
+                <i class="bi bi-arrow-left"></i> К списку новостей
+            </a>
+            <h1>Создание публикации</h1>
+            <p>Подготовьте новость или официальное объявление для студентов.</p>
+        </div>
+    </div>
+
+    <div class="community-admin-editor-layout">
+        <section class="community-admin-panel community-admin-editor">
+            <form asp-action="CreateNews" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="community-admin-validation"></div>
+
+                <div class="community-admin-form-group">
+                    <label asp-for="Title">Заголовок новости</label>
+                    <input asp-for="Title"
+                           class="community-admin-input"
+                           placeholder="Например: Начало регистрации на научную конференцию" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+
+                <div class="community-admin-form-group">
+                    <label asp-for="Summary">Краткое описание</label>
+                    <textarea asp-for="Summary"
+                              class="community-admin-input"
+                              rows="3"
+                              placeholder="Кратко опишите, о чём эта новость..."></textarea>
+                    <span asp-validation-for="Summary"></span>
+                    <small>Это описание будет отображаться в карточке новости.</small>
+                </div>
+
+                <div class="community-admin-form-group">
+                    <label asp-for="Content">Полный текст</label>
+                    <textarea asp-for="Content"
+                              class="community-admin-input community-admin-content-input"
+                              rows="12"
+                              placeholder="Введите полный текст публикации..."></textarea>
+                    <span asp-validation-for="Content"></span>
+                </div>
+
+                <div class="community-admin-form-grid">
+                    <div class="community-admin-form-group">
+                        <label asp-for="Category">Категория</label>
+                        <select asp-for="Category" class="community-admin-input">
+                            <option value="Объявления">Объявления</option>
+                            <option value="Новости университета">Новости университета</option>
+                            <option value="Образование">Образование</option>
+                            <option value="Наука">Наука</option>
+                            <option value="Студенческая жизнь">Студенческая жизнь</option>
+                            <option value="Достижения">Достижения</option>
+                            <option value="Мероприятия">Мероприятия</option>
+                        </select>
+                        <span asp-validation-for="Category"></span>
+                    </div>
+
+                    <div class="community-admin-form-group">
+                        <label asp-for="ImageUrl">Ссылка на изображение</label>
+                        <input asp-for="ImageUrl"
+                               class="community-admin-input"
+                               placeholder="https://example.com/image.jpg" />
+                        <span asp-validation-for="ImageUrl"></span>
+                    </div>
+                </div>
+
+                <div class="community-admin-editor-options">
+                    <label class="community-admin-check">
+                        <input asp-for="IsPublished" />
+                        <span>
+                            <strong>Опубликовать сразу</strong>
+                            <small>Новость станет доступна студентам.</small>
+                        </span>
+                    </label>
+
+                    <label class="community-admin-check">
+                        <input asp-for="IsPinned" />
+                        <span>
+                            <strong>Закрепить публикацию</strong>
+                            <small>Новость будет отмечена как важная.</small>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="community-admin-form-footer">
+                    <a asp-action="News" class="community-admin-cancel">
+                        Отмена
+                    </a>
+                    <button type="submit" class="community-admin-action primary">
+                        <i class="bi bi-check2-circle"></i>
+                        Создать публикацию
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="community-admin-editor-aside">
+            <div class="community-admin-panel">
+                <i class="bi bi-info-circle community-admin-aside-icon"></i>
+                <h3>Перед публикацией</h3>
+                <p>Убедитесь, что информация точная и понятная студентам.</p>
+                <ul>
+                    <li>Используйте конкретный заголовок.</li>
+                    <li>Добавьте краткое описание.</li>
+                    <li>Укажите правильную категорию.</li>
+                    <li>Проверьте даты и контактную информацию.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

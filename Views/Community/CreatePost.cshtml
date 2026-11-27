@@ -1,0 +1,93 @@
+﻿@model StudentManagementSystem.ViewModels.Community.CreateForumPostViewModel
+
+@{
+    ViewData["Title"] = "Новое обсуждение";
+}
+
+<div class="community-form-page">
+    <div class="community-form-header">
+        <a asp-controller="Community"
+           asp-action="Index"
+           class="community-back-link">
+            <i class="bi bi-arrow-left"></i>
+            Назад к сообществу
+        </a>
+
+        <span class="community-eyebrow">STUDENT COMMUNITY</span>
+
+        <h1>Создать обсуждение</h1>
+
+        <p>
+            Поделитесь вопросом, идеей или полезной информацией
+            с другими студентами.
+        </p>
+    </div>
+
+    <div class="community-form-card">
+        <form asp-action="CreatePost" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-4">
+                <label asp-for="Title" class="form-label">
+                    Заголовок обсуждения
+                </label>
+
+                <input asp-for="Title"
+                       class="form-control community-input"
+                       placeholder="Например: Кто готовится к экзамену по C#?" />
+
+                <span asp-validation-for="Title"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Category" class="form-label">
+                    Категория
+                </label>
+
+                <select asp-for="Category"
+                        class="form-select community-input">
+                    <option value="Общие вопросы">Общие вопросы</option>
+                    <option value="Учёба">Учёба</option>
+                    <option value="Программирование">Программирование</option>
+                    <option value="Мероприятия">Мероприятия</option>
+                    <option value="Помощь студентам">Помощь студентам</option>
+                    <option value="Предложения">Предложения</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Content" class="form-label">
+                    Содержание
+                </label>
+
+                <textarea asp-for="Content"
+                          class="form-control community-input"
+                          rows="9"
+                          placeholder="Расскажите подробнее о своей теме..."></textarea>
+
+                <span asp-validation-for="Content"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="community-form-footer">
+                <span>
+                    <i class="bi bi-info-circle"></i>
+                    Публикация будет доступна другим студентам.
+                </span>
+
+                <button type="submit" class="community-submit-btn">
+                    Опубликовать
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

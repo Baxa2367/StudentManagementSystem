@@ -1,0 +1,193 @@
+﻿@model StudentManagementSystem.ViewModels.Community.Admin.CommunityAdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Управление сообществом";
+}
+
+<div class="community-admin-page">
+    <div class="community-admin-hero">
+        <div>
+            <span class="community-admin-eyebrow">STUDENTMS / ADMINISTRATION</span>
+            <h1>Управление сообществом</h1>
+            <p>
+                Центр управления новостями университета, мероприятиями
+                и студенческими обсуждениями.
+            </p>
+        </div>
+
+        <div class="community-admin-hero-icon">
+            <i class="bi bi-shield-check"></i>
+        </div>
+    </div>
+
+    <div class="community-admin-actions">
+        <a asp-controller="CommunityAdmin"
+           asp-action="News"
+           class="community-admin-action primary">
+            <i class="bi bi-newspaper"></i>
+            Управление новостями
+        </a>
+
+        <a asp-controller="Community"
+           asp-action="Index"
+           class="community-admin-action">
+            <i class="bi bi-box-arrow-up-right"></i>
+            Открыть сообщество
+        </a>
+    </div>
+
+    <div class="community-admin-section-heading">
+        <div>
+            <h2>Общая статистика</h2>
+            <p>Текущее состояние сообщества</p>
+        </div>
+    </div>
+
+    <div class="community-admin-stats">
+        <div class="community-admin-stat">
+            <div class="community-admin-stat-icon blue">
+                <i class="bi bi-newspaper"></i>
+            </div>
+            <div>
+                <span>Всего новостей</span>
+                <strong>@Model.TotalNews</strong>
+                <small>@Model.PublishedNews опубликовано</small>
+            </div>
+        </div>
+
+        <div class="community-admin-stat">
+            <div class="community-admin-stat-icon green">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div>
+                <span>Опубликовано</span>
+                <strong>@Model.PublishedNews</strong>
+                <small>Новостей доступно студентам</small>
+            </div>
+        </div>
+
+        <div class="community-admin-stat">
+            <div class="community-admin-stat-icon orange">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div>
+                <span>Черновики</span>
+                <strong>@Model.DraftNews</strong>
+                <small>Ожидают публикации</small>
+            </div>
+        </div>
+
+        <div class="community-admin-stat">
+            <div class="community-admin-stat-icon purple">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+            <div>
+                <span>Мероприятия</span>
+                <strong>@Model.TotalEvents</strong>
+                <small>@Model.PublishedEvents опубликовано</small>
+            </div>
+        </div>
+
+        <div class="community-admin-stat">
+            <div class="community-admin-stat-icon cyan">
+                <i class="bi bi-chat-square-text"></i>
+            </div>
+            <div>
+                <span>Обсуждения</span>
+                <strong>@Model.TotalDiscussions</strong>
+                <small>@Model.LockedDiscussions закрыто</small>
+            </div>
+        </div>
+
+        <div class="community-admin-stat">
+            <div class="community-admin-stat-icon pink">
+                <i class="bi bi-chat-dots"></i>
+            </div>
+            <div>
+                <span>Комментарии</span>
+                <strong>@Model.TotalComments</strong>
+                <small>Сообщений студентов</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="community-admin-bottom">
+        <section class="community-admin-panel">
+            <div class="community-admin-panel-heading">
+                <div>
+                    <h2>Последние действия</h2>
+                    <p>История управления сообществом</p>
+                </div>
+                <i class="bi bi-clock-history"></i>
+            </div>
+
+            @if (Model.RecentActivities.Any())
+            {
+                <div class="community-admin-activity-list">
+                    @foreach (var activity in Model.RecentActivities)
+                    {
+                        <div class="community-admin-activity">
+                            <div class="community-admin-activity-icon">
+                                <i class="bi bi-activity"></i>
+                            </div>
+
+                            <div class="community-admin-activity-content">
+                                <strong>@activity.Description</strong>
+                                <span>
+                                    @activity.AdminEmail ·
+                                    @activity.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                </span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="community-admin-empty">
+                    <i class="bi bi-inbox"></i>
+                    <p>Действий пока нет.</p>
+                </div>
+            }
+        </section>
+
+        <aside class="community-admin-panel community-admin-quick-panel">
+            <div class="community-admin-panel-heading">
+                <div>
+                    <h2>Быстрые действия</h2>
+                    <p>Основные инструменты</p>
+                </div>
+                <i class="bi bi-lightning-charge"></i>
+            </div>
+
+            <a asp-action="CreateNews" class="community-admin-quick-link">
+                <span><i class="bi bi-plus-circle"></i></span>
+                <div>
+                    <strong>Создать новость</strong>
+                    <small>Добавить новую публикацию</small>
+                </div>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <a asp-action="News" class="community-admin-quick-link">
+                <span><i class="bi bi-collection"></i></span>
+                <div>
+                    <strong>Все публикации</strong>
+                    <small>Редактирование и модерация</small>
+                </div>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <a asp-controller="Community"
+               asp-action="Index"
+               class="community-admin-quick-link">
+                <span><i class="bi bi-people"></i></span>
+                <div>
+                    <strong>Студенческое сообщество</strong>
+                    <small>Посмотреть публичную страницу</small>
+                </div>
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </aside>
+    </div>
+</div>

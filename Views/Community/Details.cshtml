@@ -1,0 +1,273 @@
+﻿@model StudentManagementSystem.ViewModels.Community.ForumPostDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="community-details-page">
+
+    <a asp-action="Index" class="community-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Все обсуждения
+    </a>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success mt-3">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-warning mt-3">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <article class="community-post-detail">
+
+        <div class="community-post-meta">
+            <span class="community-category">
+                @Model.Category
+            </span>
+
+            @if (Model.IsPinned)
+            {
+                <span class="community-pin">
+                    <i class="bi bi-pin-angle-fill"></i>
+                    Закреплено
+                </span>
+            }
+
+            @if (Model.IsLocked)
+            {
+                <span class="community-locked">
+                    <i class="bi bi-lock-fill"></i>
+                    Закрыто
+                </span>
+            }
+        </div>
+
+        <h1>@Model.Title</h1>
+
+        <div class="community-post-author">
+            <div class="community-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div>
+                <strong>@Model.Author</strong>
+                <span>
+                    @Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                </span>
+            </div>
+        </div>
+
+        <div class="community-post-content">
+            @Model.Content
+        </div>
+
+        <div class="community-post-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-action="ToggleReaction"
+                      method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="postId"
+                           value="@Model.Id" />
+
+                    <button type="submit"
+                            class="community-like-btn @(Model.IsLikedByCurrentUser ? "liked" : "")">
+                        <i class="bi bi-heart-fill"></i>
+                        @(Model.IsLikedByCurrentUser ? "Нравится" : "Мне нравится")
+                        <span>@Model.ReactionsCount</span>
+                    </button>
+                </form>
+            }
+            else
+            {
+                <span class="community-like-count">
+                    <i class="bi bi-heart"></i>
+                    @Model.ReactionsCount
+                </span>
+            }
+
+            <span>
+                <i class="bi bi-chat-dots"></i>
+                @Model.CommentsCount комментариев
+            </span>
+        </div>
+    </article>
+
+    <section class="community-comments">
+
+        <div class="community-section-heading">
+            <div>
+                <span class="community-eyebrow">DISCUSSION</span>
+                <h2>Обсуждение</h2>
+            </div>
+
+            <span class="community-comment-counter">
+                @Model.CommentsCount
+            </span>
+        </div>
+
+        @if (!Model.IsLocked)
+        {
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-action="AddComment"
+                      method="post"
+                      class="community-comment-form">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="ForumPostId"
+                           value="@Model.Id" />
+
+                    <textarea name="Content"
+                              class="form-control"
+                              rows="3"
+                              minlength="2"
+                              maxlength="3000"
+                              required
+                              placeholder="Напишите свой комментарий..."></textarea>
+
+                    <div class="text-end mt-3">
+                        <button type="submit"
+                                class="community-submit-btn">
+                            Отправить
+                            <i class="bi bi-send"></i>
+                        </button>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="community-login-notice">
+                    Чтобы участвовать в обсуждении,
+                    <a asp-area="Identity"
+                       asp-page="/Account/Login">
+                        войдите в аккаунт
+                    </a>.
+                </div>
+            }
+        }
+        else
+        {
+            <div class="community-login-notice">
+                Это обсуждение закрыто для новых комментариев.
+            </div>
+        }
+
+        <div class="community-comment-list">
+
+            @if (Model.Comments.Any())
+            {
+                @foreach (var comment in Model.Comments
+                    .Where(x => x.ParentCommentId == null))
+                {
+                    <div class="community-comment">
+                        <div class="community-comment-avatar">
+                            <i class="bi bi-person"></i>
+                        </div>
+
+                        <div class="community-comment-body">
+                            <div class="community-comment-heading">
+                                <strong>@comment.Author</strong>
+                                <span>
+                                    @comment.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                </span>
+                            </div>
+
+                            <p>@comment.Content</p>
+
+                            @if (!Model.IsLocked &&
+                                 User.Identity?.IsAuthenticated == true)
+                            {
+                                <button type="button"
+                                        class="community-reply-trigger"
+                                        onclick="openReply(@comment.Id)">
+                                    <i class="bi bi-reply"></i>
+                                    Ответить
+                                </button>
+
+                                <form asp-action="AddComment"
+                                      method="post"
+                                      id="reply-form-@comment.Id"
+                                      class="community-reply-form"
+                                      style="display:none">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="ForumPostId"
+                                           value="@Model.Id" />
+
+                                    <input type="hidden"
+                                           name="ParentCommentId"
+                                           value="@comment.Id" />
+
+                                    <textarea name="Content"
+                                              class="form-control"
+                                              rows="2"
+                                              minlength="2"
+                                              maxlength="3000"
+                                              required
+                                              placeholder="Ваш ответ..."></textarea>
+
+                                    <button type="submit"
+                                            class="community-submit-btn mt-2">
+                                        Ответить
+                                    </button>
+                                </form>
+                            }
+
+                            @foreach (var reply in Model.Comments
+                                .Where(x => x.ParentCommentId == comment.Id))
+                            {
+                                <div class="community-reply">
+                                    <div class="community-comment-heading">
+                                        <strong>@reply.Author</strong>
+                                        <span>
+                                            @reply.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                                        </span>
+                                    </div>
+
+                                    <p>@reply.Content</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="community-empty-comments">
+                    <i class="bi bi-chat-square-text"></i>
+                    <h3>Пока нет комментариев</h3>
+                    <p>Станьте первым, кто начнёт обсуждение.</p>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        function openReply(commentId) {
+            const form = document.getElementById(
+                'reply-form-' + commentId
+            );
+
+            if (form) {
+                form.style.display =
+                    form.style.display === 'none' ? 'block' : 'none';
+            }
+        }
+    </script>
+}
