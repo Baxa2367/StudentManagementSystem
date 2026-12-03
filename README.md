@@ -2,6 +2,7 @@
 
 A web-based student management system built with ASP.NET Core MVC
 and ASP.NET Core Identity.
+'http://student-management-db.runasp.net/'
 
 ## Technologies
 
