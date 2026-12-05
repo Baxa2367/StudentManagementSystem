@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Hosting;
 
 using StudentManagementSystem.Models;
 using StudentManagementSystem.Services.Interfaces;
@@ -21,17 +22,23 @@ namespace StudentManagementSystem.Controllers
         private readonly IStudentManagementService _studentService;
         private readonly IAdminActivityService _activityService;
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _environment;
+        private readonly ILogger<AdminController> _logger;
 
         public AdminController(
             UserManager<ApplicationUser> userManager,
             IStudentManagementService studentService,
             IAdminActivityService activityService,
-            ApplicationDbContext context)
+            IWebHostEnvironment environment,
+            ApplicationDbContext context,
+            ILogger<AdminController> logger)
         {
             _userManager = userManager;
+            _environment = environment;
             _studentService = studentService;
             _activityService = activityService;
             _context = context;
+            _logger = logger;
         }
 
         // GET: /Admin
@@ -201,64 +208,111 @@ namespace StudentManagementSystem.Controllers
             if (student == null)
                 return NotFound();
 
+            var user = await _userManager.FindByIdAsync(id);
+
+            if (user == null)
+                return NotFound();
+
             var model = new AdminEditStudentViewModel
             {
                 Id = student.Id,
                 FirstName = student.FirstName,
                 LastName = student.LastName,
                 Email = student.Email,
-                PhoneNumber = student.PhoneNumber
+                PhoneNumber = student.PhoneNumber,
+                Specialty = user.Specialty
             };
 
-            var user = await _userManager.FindByIdAsync(id);
-
-            model.IsLocked = user != null &&
-                await _userManager.IsLockedOutAsync(user);
+            model.ProfileImagePath = user.ProfileImagePath;
+            model.IsLocked = await _userManager.IsLockedOutAsync(user);
 
             return View(model);
         }
 
         // POST: /Admin/Edit
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-            AdminEditStudentViewModel model)
+        public async Task<IActionResult> Edit(AdminEditStudentViewModel model)
         {
-            if (!ModelState.IsValid)
-                return View(model);
+            var student = await _userManager.FindByIdAsync(model.Id);
 
-            var result = await _studentService.UpdateAsync(
-                model.Id,
-                model
-            );
+            if (student == null ||
+                !await _userManager.IsInRoleAsync(student, "Student"))
+            {
+                _logger.LogWarning("Attempted to edit a missing or non-student account {StudentId}", model.Id);
+                return NotFound();
+            }
+
+            // Сохраняем старый путь, если новое изображение не выбрано.
+            var oldImagePath = student.ProfileImagePath;
+            model.ProfileImagePath = oldImagePath;
+            model.IsLocked = await _userManager.IsLockedOutAsync(student);
+
+            if (!ModelState.IsValid)
+            {
+                _logger.LogInformation("Student edit validation failed for {StudentId}", model.Id);
+                return View(model);
+            }
+
+            string? newImagePath = null;
+
+            if (model.ProfileImage != null && model.ProfileImage.Length > 0)
+            {
+                try
+                {
+                    newImagePath = await SaveProfileImageAsync(model.ProfileImage);
+                    model.ProfileImagePath = newImagePath;
+                }
+                catch (InvalidDataException ex)
+                {
+                    _logger.LogWarning(ex, "Profile image validation failed for student {StudentId}", model.Id);
+                    ModelState.AddModelError(
+                        nameof(model.ProfileImage),
+                        ex.Message);
+
+                    return View(model);
+                }
+            }
+
+            var result = await _studentService.UpdateAsync(model.Id, model);
 
             if (!result.Succeeded)
             {
+                _logger.LogWarning("Student update failed for {StudentId}: {Errors}", model.Id,
+                    string.Join("; ", result.Errors.Select(error => error.Description)));
+                // Если обновление не удалось, удаляем только что загруженный файл.
+                if (newImagePath != null)
+                    DeleteProfileImage(newImagePath);
+
                 foreach (var error in result.Errors)
                 {
                     ModelState.AddModelError(
                         string.Empty,
-                        error.Description
-                    );
+                        error.Description);
                 }
 
                 return View(model);
+            }
+
+            // Старую фотографию удаляем только после успешного обновления.
+            if (newImagePath != null && !string.IsNullOrWhiteSpace(oldImagePath))
+            {
+                DeleteProfileImage(oldImagePath);
             }
 
             await LogActivityAsync(
                 "StudentUpdated",
                 model.Id,
                 model.Email,
-                $"Изменены данные студента: {model.FirstName} {model.LastName}"
-            );
+                $"Изменены данные студента: {model.FirstName} {model.LastName}");
+
+            _logger.LogInformation("Student {StudentId} was updated by an administrator", model.Id);
 
             TempData["SuccessMessage"] =
                 "Данные студента успешно обновлены.";
 
-            return RedirectToAction(
-                nameof(Edit),
-                new { id = model.Id }
-            );
+            return RedirectToAction(nameof(Edit), new { id = model.Id });
         }
 
         // POST: /Admin/Lock
@@ -466,6 +520,94 @@ namespace StudentManagementSystem.Controllers
         private static string EscapeCsv(string value)
         {
             return "\"" + value.Replace("\"", "\"\"") + "\"";
+        }
+
+
+        private async Task<string> SaveProfileImageAsync(IFormFile file)
+        {
+            const long maxFileSize = 2 * 1024 * 1024;
+
+            if (file.Length > maxFileSize)
+                throw new InvalidDataException("Размер изображения не должен превышать 2 МБ.");
+
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+            if (extension != ".jpg" &&
+                extension != ".jpeg" &&
+                extension != ".png")
+            {
+                throw new InvalidDataException("Разрешены только JPG, JPEG и PNG.");
+            }
+
+            // Проверяем сигнатуру файла, а не только его расширение.
+            await using var input = file.OpenReadStream();
+            var header = new byte[8];
+            var bytesRead = await input.ReadAsync(header, 0, header.Length);
+
+            bool isJpeg = bytesRead >= 3 &&
+                          header[0] == 0xFF &&
+                          header[1] == 0xD8 &&
+                          header[2] == 0xFF;
+
+            bool isPng = bytesRead == 8 &&
+                         header[0] == 0x89 &&
+                         header[1] == 0x50 &&
+                         header[2] == 0x4E &&
+                         header[3] == 0x47 &&
+                         header[4] == 0x0D &&
+                         header[5] == 0x0A &&
+                         header[6] == 0x1A &&
+                         header[7] == 0x0A;
+
+            if ((extension == ".png" && !isPng) ||
+                ((extension == ".jpg" || extension == ".jpeg") && !isJpeg))
+            {
+                throw new InvalidDataException("Содержимое файла не соответствует формату изображения.");
+            }
+
+            var uploadsFolder = Path.Combine(
+                _environment.WebRootPath,
+                "uploads",
+                "profiles");
+
+            Directory.CreateDirectory(uploadsFolder);
+
+            var fileName = $"{Guid.NewGuid():N}{extension}";
+            var fullPath = Path.Combine(uploadsFolder, fileName);
+
+            // Возвращаем поток в начало после чтения сигнатуры.
+            input.Position = 0;
+
+            await using (var output = new FileStream(fullPath, FileMode.CreateNew))
+            {
+                await input.CopyToAsync(output);
+            }
+
+            _logger.LogInformation("Profile image saved for upload as {FileName}", fileName);
+
+            return $"/uploads/profiles/{fileName}";
+        }
+
+        private void DeleteProfileImage(string relativePath)
+        {
+            const string prefix = "/uploads/profiles/";
+
+            if (!relativePath.StartsWith(prefix, StringComparison.Ordinal))
+                return;
+
+            var fileName = Path.GetFileName(relativePath);
+
+            if (string.IsNullOrWhiteSpace(fileName))
+                return;
+
+            var fullPath = Path.Combine(
+                _environment.WebRootPath,
+                "uploads",
+                "profiles",
+                fileName);
+
+            if (System.IO.File.Exists(fullPath))
+                System.IO.File.Delete(fullPath);
         }
     }
 }

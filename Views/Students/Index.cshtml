@@ -54,7 +54,7 @@
                                name="searchTerm"
                                value="@Model.SearchTerm"
                                class="form-control"
-                               placeholder="Имя, фамилия или Email" />
+                               placeholder="Имя, фамилия или специальность" />
 
                     </div>
 
@@ -138,7 +138,9 @@
 
                             <tr>
                                 <th class="ps-4">№</th>
+                                <th>Фото</th>
                                 <th>ФИО</th>
+                                <th>Специальность</th>
                                 <th>Email</th>
                                 <th>Дата регистрации</th>
                                 <th class="text-end pe-4">Действия</th>
@@ -158,9 +160,26 @@
                                         @((Model.CurrentPage - 1) * Model.PageSize + i + 1)
                                     </td>
 
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(student.ProfileImagePath))
+                                        {
+                                            <img src="@student.ProfileImagePath"
+                                                 alt="Аватар @student.FullName"
+                                                 class="rounded-circle border"
+                                                 style="width: 42px; height: 42px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <span class="rounded-circle bg-light border d-inline-flex align-items-center justify-content-center text-muted"
+                                                  style="width: 42px; height: 42px;">-</span>
+                                        }
+                                    </td>
+
                                     <td class="fw-semibold">
                                         @student.FullName
                                     </td>
+
+                                    <td>@(student.Specialty ?? "Не указана")</td>
 
                                     <td>
                                         @student.Email
@@ -195,19 +214,20 @@
                                                             class="btn btn-outline-danger btn-sm">
                                                         Удалить
                                                     </button>
+                                                </form>
 
-                                                    <a asp-controller="Admin"
-                                                       asp-action="Edit"
-                                                       asp-route-id="@student.Id"
-                                                       class="btn btn-outline-primary btn-sm">
-                                                        Изменить
-                                                    </a>
+                                                <a asp-controller="Admin"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@student.Id"
+                                                   class="btn btn-outline-primary btn-sm">
+                                                    Изменить
+                                                </a>
 
-                                                    @if (student.IsLocked)
-                                                    {
-                                                        <form asp-controller="Admin"
-                                                              asp-action="Unlock"
-                                                              method="post">
+                                                @if (student.IsLocked)
+                                                {
+                                                    <form asp-controller="Admin"
+                                                          asp-action="Unlock"
+                                                          method="post">
 
                                                             <input type="hidden"
                                                                    name="id"
@@ -218,14 +238,14 @@
                                                                 Разблокировать
                                                             </button>
 
-                                                        </form>
-                                                    }
-                                                    else
-                                                    {
-                                                        <form asp-controller="Admin"
-                                                              asp-action="Lock"
-                                                              method="post"
-                                                              onsubmit="return confirm('Заблокировать аккаунт этого студента?');">
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <form asp-controller="Admin"
+                                                          asp-action="Lock"
+                                                          method="post"
+                                                          onsubmit="return confirm('Заблокировать аккаунт этого студента?');">
 
                                                             <input type="hidden"
                                                                    name="id"
@@ -236,10 +256,8 @@
                                                                 Заблокировать
                                                             </button>
 
-                                                        </form>
-                                                    }
-
-                                                </form>
+                                                    </form>
+                                                }
                                             }
 
                                         </div>

@@ -1,4 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace StudentManagementSystem.ViewModels
 {
@@ -24,6 +27,16 @@ namespace StudentManagementSystem.ViewModels
         [Phone(ErrorMessage = "Некорректный номер телефона")]
         [Display(Name = "Телефон")]
         public string? PhoneNumber { get; set; }
+
+        [StringLength(100, ErrorMessage = "Специальность не должна превышать 100 символов")]
+        [Display(Name = "Специальность")]
+        public string? Specialty { get; set; }
+
+        [Display(Name = "Фотография профиля")]
+        public IFormFile? ProfileImage { get; set; }
+
+        [BindNever]
+        public string? ProfileImagePath { get; set; }
 
         public bool IsLocked { get; set; }
     }

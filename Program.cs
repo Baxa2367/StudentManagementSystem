@@ -9,6 +9,10 @@ using StudentManagementSystem.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole();
+builder.Logging.AddDebug();
+
 // MVC
 builder.Services.AddControllersWithViews();
 
@@ -76,6 +80,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
+
+app.Logger.LogInformation("Starting Student Management System in {Environment} environment", app.Environment.EnvironmentName);
 
 // HTTP pipeline
 if (!app.Environment.IsDevelopment())

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudentManagementSystem.Services.Interfaces;
 
@@ -21,6 +22,8 @@ namespace StudentManagementSystem.Controllers
             string sortOrder = "name",
             int page = 1)
         {
+            searchTerm = searchTerm?.Trim();
+
             var model = await _studentService.GetStudentsAsync(
                 searchTerm,
                 sortOrder,

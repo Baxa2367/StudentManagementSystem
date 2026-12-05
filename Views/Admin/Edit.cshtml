@@ -23,9 +23,46 @@
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
 
-            <form asp-action="Edit" method="post">
+            <form asp-action="Edit"
+                  method="post"
+                  enctype="multipart/form-data">
 
                 <input asp-for="Id" type="hidden" />
+
+                <div class="mb-4">
+                    <label asp-for="ProfileImage" class="form-label"></label>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                    {
+                        <div class="mb-3">
+                            <img src="@Model.ProfileImagePath"
+                                 alt="Аватар студента"
+                                 class="rounded-circle border"
+                                 style="width: 110px; height: 110px; object-fit: cover;" />
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center"
+                                 style="width: 110px; height: 110px;">
+                                <span class="text-muted">Нет фото</span>
+                            </div>
+                        </div>
+                    }
+
+                    <input asp-for="ProfileImage"
+                           type="file"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,image/jpeg,image/png" />
+
+                    <div class="form-text">
+                        JPG или PNG. Максимальный размер — 2 МБ.
+                    </div>
+
+                    <span asp-validation-for="ProfileImage"
+                          class="text-danger"></span>
+                </div>
 
                 <div asp-validation-summary="ModelOnly"
                      class="text-danger mb-3">
@@ -57,6 +94,12 @@
                     <input asp-for="PhoneNumber" class="form-control" />
                     <span asp-validation-for="PhoneNumber"
                           class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Specialty" class="form-label"></label>
+                    <input asp-for="Specialty" class="form-control" />
+                    <span asp-validation-for="Specialty" class="text-danger"></span>
                 </div>
 
                 <div class="mb-4">
