@@ -6,6 +6,8 @@
 # Build
 bin/
 obj/
+artifacts/
+publish/
 
 # Databases
 *.db
@@ -16,6 +18,7 @@ obj/
 secrets.json
 .env
 .env.*
+appsettings.Development.local.json
 
 # Operating system
 .DS_Store
